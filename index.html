@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portofolio pribadi Hikman Nizalun Najib, S.H. - Lulusan Hukum Ekonomi Syariah.">
+  <title>Portofolio | Hikman Nizalun Najib, S.H.</title>
+  <style>
+    :root {
+      --bg: #090d0c; --panel: #121917; --text: #f4f5ef;
+      --muted: #aab3aa; --accent: #c8f169; --line: rgba(255,255,255,.13);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: Inter, Arial, sans-serif; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .noise {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none;
+      opacity: .025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+    nav {
+      height: 76px; padding: 0 8%; position: fixed; top: 0; width: 100%;
+      z-index: 20; display: flex; align-items: center; justify-content: space-between;
+      background: rgba(9,13,12,.86); backdrop-filter: blur(15px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 900; font-size: 21px; letter-spacing: -.06em; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; gap: 28px; font-size: 12px; color: #c4cbc2; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-btn { display: none; color: white; background: none; border: 0; font-size: 25px; }
+    .hero {
+      min-height: 100vh; padding: 145px 9% 75px; display: grid;
+      grid-template-columns: 1.1fr .9fr; gap: 5vw; align-items: center;
+      overflow: hidden; position: relative;
+    }
+    .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; }
+    h1 { font-size: clamp(48px,7.5vw,100px); line-height: .95; letter-spacing: -.075em; margin: 22px 0; }
+    h1 span { color: #929b91; }
+    .role { color: #c6cec4; font-size: clamp(17px,2vw,23px); min-height: 34px; }
+    .cursor { display: inline-block; width: 2px; height: 1em; background: var(--accent); vertical-align: -2px; animation: blink .8s infinite; }
+    @keyframes blink { 50% { opacity: 0; } }
+    .intro { max-width: 510px; color: var(--muted); font-size: 14px; line-height: 1.9; margin: 24px 0 30px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { padding: 14px 20px; border: 1px solid var(--line); border-radius: 30px; font-size: 12px; font-weight: 700; transition: .25s; }
+    .btn.primary { background: var(--accent); color: #10160c; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-4px); }
+    .visual { min-height: 470px; display: grid; place-items: center; position: relative; }
+    .orbit { width: min(82vw,430px); aspect-ratio: 1; border: 1px solid #c8f16955; border-radius: 50%; position: absolute; animation: spin 25s linear infinite; }
+    .orbit:after { content: ""; position: absolute; top: 45px; left: 50px; width: 9px; height: 9px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 20px var(--accent); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .portrait {
+      width: min(75%,330px); aspect-ratio: 4/5; position: relative; overflow: hidden;
+      border-radius: 180px 180px 20px 20px;
+      background: linear-gradient(145deg,#d7d6ca,#879188 60%,#303b35);
+      box-shadow: 0 30px 90px #0009;
+    }
+    .profile-photo { width:100%; height:100%; object-fit:cover; object-position:center 24%; display:block; position:relative; z-index:3; }
+    .portrait-label { position: absolute; z-index: 3; bottom: 22px; left: 22px; font-size: 10px; letter-spacing: .15em; }
+    .float-card { position: absolute; right: 0; top: 13%; background: #131b17; border: 1px solid var(--line); border-radius: 12px; padding: 14px 17px; font-size: 11px; animation: float 4s ease-in-out infinite; }
+    .float-card b { color: var(--accent); }
+    @keyframes float { 50% { transform: translateY(-12px); } }
+    .marquee { overflow: hidden; white-space: nowrap; padding: 18px 0; border-block: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .2em; }
+    .marquee div { display: inline-block; animation: move 25s linear infinite; }
+    .marquee span { margin: 0 35px; color: var(--accent); }
+    @keyframes move { to { transform: translateX(-50%); } }
+    section.content { padding: 105px 9%; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; margin-bottom: 45px; gap: 20px; }
+    .section-head h2 { font-size: clamp(36px,5vw,60px); letter-spacing: -.06em; margin: 12px 0 0; }
+    .section-head p { max-width: 250px; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7vw; }
+    .about-copy { color: #d9dfd7; font-size: 19px; line-height: 1.8; }
+    .about-copy strong { color: var(--accent); }
+    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+    .fact, .skill, .project, .edu-card { background: var(--panel); border: 1px solid var(--line); border-radius: 15px; }
+    .fact { padding: 23px; min-height: 130px; }
+    .fact small { color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: 10px; }
+    .fact h3 { font-size: 16px; margin: 15px 0 0; }
+    .skills { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .skill { padding: 25px; transition: .3s; }
+    .skill:hover, .project:hover { transform: translateY(-7px); border-color: #c8f16988; }
+    .skill .num { color: var(--accent); font-size: 11px; }
+    .skill h3 { font-size: 19px; margin: 22px 0 10px; }
+    .skill p, .project p { color: var(--muted); font-size: 12px; line-height: 1.8; margin: 0; }
+    .projects { display: grid; grid-template-columns: repeat(2,1fr); gap: 15px; }
+    .project { padding: 27px; min-height: 190px; transition: .3s; }
+    .project .tag { color: var(--accent); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
+    .project h3 { font-size: 22px; margin: 25px 0 10px; }
+    .education { display: grid; grid-template-columns: 1fr 2fr; gap: 30px; align-items: start; }
+    .edu-card { padding: 28px; }
+    .edu-card h3 { margin: 8px 0; font-size: 21px; }
+    .edu-card p { color: var(--muted); font-size: 13px; line-height: 1.8; }
+
+    /* CONTACT */
+    .contact {
+      background: var(--accent); color: #11170c; border-radius: 22px;
+      padding: clamp(30px,6vw,70px); display: flex; align-items: end;
+      justify-content: space-between; gap: 25px; flex-wrap: wrap;
+    }
+    .contact h2 { font-size: clamp(38px,6vw,75px); letter-spacing: -.07em; line-height: .95; margin: 15px 0; }
+    .contact p { max-width: 430px; line-height: 1.7; font-size: 13px; }
+    .contact-info { display: flex; flex-direction: column; gap: 12px; margin-top: 15px; font-weight: 600; font-size: 14px; }
+    .contact-info a { display: inline-flex; align-items: center; gap: 8px; }
+    .contact .btn { border-color: #17200d; white-space: nowrap; font-weight: 800; }
+    .contact .btn:hover { background: #17200d; color: var(--accent); }
+
+    footer { padding: 30px 9%; display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; gap: 15px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(25px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    @media (max-width: 800px) {
+      nav { padding: 0 6%; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; top: 76px; left: 0; width: 100%; padding: 25px 6%; background: #0d1310; flex-direction: column; gap: 20px; }
+      .nav-links.open { display: flex; }
+      .hero { grid-template-columns: 1fr; padding: 135px 7% 60px; }
+      .visual { min-height: 390px; }
+      .about-grid, .education { grid-template-columns: 1fr; }
+      .skills { grid-template-columns: 1fr 1fr; }
+      section.content { padding: 80px 7%; }
+      .section-head { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 520px) {
+      .skills, .projects { grid-template-columns: 1fr; }
+      .facts { gap: 9px; }
+      .fact { padding: 17px; min-height: 115px; }
+      .contact { align-items: start; flex-direction: column; }
+      footer { flex-direction: column; }
+      .visual { min-height: 340px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <nav>
+    <a class="brand" href="#home">HIKMAN<span>.</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Buka menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">Beranda</a><a href="#about">Tentang</a><a href="#skills">Keahlian</a>
+      <a href="#projects">Proyek</a><a href="#education">Pendidikan</a><a href="#contact">Kontak</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="home">
+      <div class="reveal">
+        <div class="eyebrow">Portofolio pribadi · Terbuka untuk peluang</div>
+        <h1>Halo, saya<br><span>Hikman Nizalun Najib, S.H.</span></h1>
+        <div class="role"><span id="typed"></span><span class="cursor"></span></div>
+        <p class="intro">
+          Saya memiliki latar belakang pendidikan S1 Hukum Ekonomi Syariah,
+          kemampuan Microsoft Office, serta kemauan untuk terus belajar dan berkembang.
+          Saya tertarik pada bidang administrasi, pelayanan, dan pekerjaan yang membutuhkan
+          ketelitian serta tanggung jawab.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#contact">Hubungi saya ↗</a>
+          <a class="btn" href="#projects">Lihat portofolio</a>
+        </div>
+      </div>
+      <div class="visual reveal">
+        <div class="orbit"></div>
+        <div class="portrait">
+          <!-- GANTI src DI BAWAH DENGAN FOTO ANDA (misal: foto.jpg) -->
+          <img class="profile-photo" src="fotonajib.jpg" alt="Hikman Nizalun Najib">
+        </div>
+        <div class="float-card">S1 <b>Hukum Ekonomi Syariah</b><br>Microsoft Office Certified Skill</div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee">
+      <div>
+        HUKUM EKONOMI SYARIAH <span>✦</span> MICROSOFT OFFICE <span>✦</span> ADMINISTRASI <span>✦</span> LEGAL SUPPORT <span>✦</span> KETELITIAN <span>✦</span> TANGGUNG JAWAB <span>✦</span>
+        HUKUM EKONOMI SYARIAH <span>✦</span> MICROSOFT OFFICE <span>✦</span> ADMINISTRASI <span>✦</span> LEGAL SUPPORT <span>✦</span> KETELITIAN <span>✦</span> TANGGUNG JAWAB <span>✦</span>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section class="content" id="about">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">01 · Tentang saya</div>
+          <h2>Profil Singkat</h2>
+        </div>
+        <p>Lulusan baru yang siap berkontribusi dan berkembang di dunia kerja profesional.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          Saya <strong>Hikman Nizalun Najib, S.H.</strong>, lulusan S1 Hukum Ekonomi Syariah yang memiliki kemampuan administrasi dan penguasaan <strong>Microsoft Office</strong>. Saya terbiasa bekerja teliti, bertanggung jawab, dan cepat beradaptasi.
+        </div>
+        <div class="facts reveal">
+          <div class="fact">
+            <small>Pendidikan</small>
+            <h3>S1 Hukum Ekonomi Syariah</h3>
+          </div>
+          <div class="fact">
+            <small>Keahlian Utama</small>
+            <h3>Microsoft Office (Word, Excel, PPT)</h3>
+          </div>
+          <div class="fact">
+            <small>Email</small>
+            <h3>nizalun22@gmail.com</h3>
+          </div>
+          <div class="fact">
+            <small>Kontak</small>
+            <h3>08975021071</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="content" id="skills">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">02 · Keahlian</div>
+          <h2>Skill & Kompetensi</h2>
+        </div>
+        <p>Kombinasi dasar hukum syariah dan keterampilan administrasi perkantoran.</p>
+      </div>
+      <div class="skills">
+        <div class="skill reveal">
+          <div class="num">01</div>
+          <h3>Microsoft Word</h3>
+          <p>Menyusun dokumen resmi, surat menyurat, laporan, dan format legal drafting dengan rapi.</p>
+        </div>
+        <div class="skill reveal">
+          <div class="num">02</div>
+          <h3>Microsoft Excel</h3>
+          <p>Input data, rekap laporan, penggunaan rumus dasar, dan pengelolaan tabel administrasi.</p>
+        </div>
+        <div class="skill reveal">
+          <div class="num">03</div>
+          <h3>Microsoft PowerPoint</h3>
+          <p>Membuat slide presentasi profesional untuk kebutuhan rapat, laporan, dan paparan materi.</p>
+        </div>
+        <div class="skill reveal">
+          <div class="num">04</div>
+          <h3>Hukum Ekonomi Syariah</h3>
+          <p>Memahami dasar akad syariah, regulasi keuangan syariah, serta analisis studi kasus hukum.</p>
+        </div>
+        <div class="skill reveal">
+          <div class="num">05</div>
+          <h3>Administrasi Perkantoran</h3>
+          <p>Pengarsipan dokumen digital & fisik, korespondensi, serta koordinasi administratif.</p>
+        </div>
+        <div class="skill reveal">
+          <div class="num">06</div>
+          <h3>Soft Skill</h3>
+          <p>Teliti, tanggung jawab, disiplin, komunikatif, dan cepat beradaptasi dengan lingkungan kerja.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS / EXPERIENCE -->
+    <section class="content" id="projects">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">03 · Pengalaman & Proyek</div>
+          <h2>Kegiatan & Kontribusi</h2>
+        </div>
+        <p>Beberapa pengalaman akademik dan organisasi yang membentuk kemampuan administrasi dan analisis.</p>
+      </div>
+      <div class="projects">
+        <div class="project reveal">
+          <div class="tag">Akademik</div>
+          <h3>Penyusunan Makalah & Studi Kasus Hukum</h3>
+          <p>Menyusun makalah dan menganalisis studi kasus ekonomi syariah menggunakan Microsoft Word dan PowerPoint.</p>
+        </div>
+        <div class="project reveal">
+          <div class="tag">Organisasi</div>
+          <h3>Manajemen Administrasi Kegiatan</h3>
+          <p>Membantu pengelolaan administrasi, rekap data peserta, dan dokumentasi kegiatan kampus/organisasi.</p>
+        </div>
+        <div class="project reveal">
+          <div class="tag">Administrasi</div>
+          <h3>Rekap Data & Laporan Menggunakan Excel</h3>
+          <p>Mengelola data sederhana menjadi laporan yang terstruktur dan rapi untuk kebutuhan dokumentasi.</p>
+        </div>
+        <div class="project reveal">
+          <div class="tag">Legal & Syariah</div>
+          <h3>Drafting Dokumen & Perjanjian Sederhana</h3>
+          <p>Berlatih menyusun format perjanjian sederhana dan dokumen legal dengan dasar pemahaman akad syariah.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="content" id="education">
+      <div class="section-head reveal">
+        <div>
+          <div class="eyebrow">04 · Pendidikan</div>
+          <h2>Latar Belakang</h2>
+        </div>
+        <p>Pendidikan formal dan pengembangan keterampilan pendukung.</p>
+      </div>
+      <div class="education">
+        <div class="edu-card reveal">
+          <small style="color:var(--accent); letter-spacing:.14em;">SARJANA</small>
+          <h3>S1 Hukum Ekonomi Syariah</h3>
+          <p>Lulusan dengan pemahaman hukum ekonomi syariah, regulasi keuangan syariah, dan administrasi dokumen.</p>
+        </div>
+        <div class="edu-card reveal">
+          <h3>Keterampilan Pendukung</h3>
+          <p>Menguasai Microsoft Office (Word, Excel, PowerPoint), pengarsipan dokumen, korespondensi bisnis, serta memiliki ketelitian dan tanggung jawab tinggi dalam bekerja.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="content" id="contact">
+      <div class="contact reveal">
+        <div>
+          <div class="eyebrow" style="color:#17200d;">05 · Kontak</div>
+          <h2>Siap Bekerja<br>& Berkontribusi</h2>
+          <p>Silakan hubungi saya untuk peluang kerja, magang, atau kolaborasi profesional.</p>
+          <div class="contact-info">
+            <a href="mailto:nizalun22@gmail.com">✉️ nizalun22@gmail.com</a>
+            <a href="tel:08975021071">📞 08975021071</a>
+            <a href="https://wa.me/628975021071" target="_blank" rel="noopener">💬 WhatsApp: 08975021071</a>
+          </div>
+        </div>
+        <a class="btn" href="mailto:nizalun22@gmail.com">Kirim Email ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>© <span id="year"></span> Hikman Nizalun Najib, S.H.</div>
+    <div>Email: nizalun22@gmail.com · Telp: 08975021071</div>
+  </footer>
+
+  <script>
+    // Tahun otomatis
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Typing effect
+    const roles = [
+      "Lulusan S1 Hukum Ekonomi Syariah",
+      "Administrasi & Legal Support",
+      "Pengguna Microsoft Office",
+      "Teliti, Disiplin, Bertanggung Jawab"
+    ];
+    const typedEl = document.getElementById('typed');
+    let roleIndex = 0, charIndex = 0, deleting = false;
+
+    function typeEffect() {
+      const current = roles[roleIndex];
+      if (!deleting) {
+        typedEl.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+        if (charIndex === current.length) {
+          deleting = true;
+          setTimeout(typeEffect, 1500);
+          return;
+        }
+      } else {
+        typedEl.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+        if (charIndex === 0) {
+          deleting = false;
+          roleIndex = (roleIndex + 1) % roles.length;
+        }
+      }
+      setTimeout(typeEffect, deleting ? 35 : 75);
+    }
+    typeEffect();
+
+    // Reveal on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+  </script>
+</body>
+</html>
