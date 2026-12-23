@@ -63,19 +63,19 @@
     .portrait-label { position: absolute; z-index: 3; bottom: 22px; left: 22px; font-size: 10px; letter-spacing: .15em; }
     .float-card {
       position: absolute;
-      right: -5px;
-      top: 5%;
-      z-index: 5;
-      background: #131b17;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px 15px;
-      font-size: 11px;
-      max-width: 185px;
-      line-height: 1.5;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-      animation: float 4s ease-in-out infinite;
-    }
+  right: -10px;
+  top: 2%;
+  z-index: 99;
+  background: #131b17;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 10px;
+  max-width: 170px;
+  line-height: 1.4;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  animation: float 4s ease-in-out infinite;
+}
     .float-card b { color: var(--accent); }
     @keyframes float { 50% { transform: translateY(-10px); } }
     .marquee { overflow: hidden; white-space: nowrap; padding: 18px 0; border-block: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .2em; }
