@@ -54,16 +54,30 @@
     .orbit:after { content: ""; position: absolute; top: 45px; left: 50px; width: 9px; height: 9px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 20px var(--accent); }
     @keyframes spin { to { transform: rotate(360deg); } }
     .portrait {
-      width: min(75%,330px); aspect-ratio: 4/5; position: relative; overflow: hidden;
-      border-radius: 180px 180px 20px 20px;
+      width: min(68%, 290px); aspect-ratio: 4/5; position: relative; overflow: hidden;
+      border-radius: 160px 160px 20px 20px;
       background: linear-gradient(145deg,#d7d6ca,#879188 60%,#303b35);
       box-shadow: 0 30px 90px #0009;
     }
     .profile-photo { width:100%; height:100%; object-fit:cover; object-position:center 24%; display:block; position:relative; z-index:3; }
     .portrait-label { position: absolute; z-index: 3; bottom: 22px; left: 22px; font-size: 10px; letter-spacing: .15em; }
-    .float-card { position: absolute; right: 0; top: 13%; background: #131b17; border: 1px solid var(--line); border-radius: 12px; padding: 14px 17px; font-size: 11px; animation: float 4s ease-in-out infinite; }
+    .float-card {
+      position: absolute;
+      right: -5px;
+      top: 5%;
+      z-index: 5;
+      background: #131b17;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 11px;
+      max-width: 185px;
+      line-height: 1.5;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      animation: float 4s ease-in-out infinite;
+    }
     .float-card b { color: var(--accent); }
-    @keyframes float { 50% { transform: translateY(-12px); } }
+    @keyframes float { 50% { transform: translateY(-10px); } }
     .marquee { overflow: hidden; white-space: nowrap; padding: 18px 0; border-block: 1px solid var(--line); color: var(--muted); font-size: 11px; letter-spacing: .2em; }
     .marquee div { display: inline-block; animation: move 25s linear infinite; }
     .marquee span { margin: 0 35px; color: var(--accent); }
@@ -94,8 +108,6 @@
     .edu-card { padding: 28px; }
     .edu-card h3 { margin: 8px 0; font-size: 21px; }
     .edu-card p { color: var(--muted); font-size: 13px; line-height: 1.8; }
-
-    /* CONTACT */
     .contact {
       background: var(--accent); color: #11170c; border-radius: 22px;
       padding: clamp(30px,6vw,70px); display: flex; align-items: end;
@@ -107,7 +119,6 @@
     .contact-info a { display: inline-flex; align-items: center; gap: 8px; }
     .contact .btn { border-color: #17200d; white-space: nowrap; font-weight: 800; }
     .contact .btn:hover { background: #17200d; color: var(--accent); }
-
     footer { padding: 30px 9%; display: flex; justify-content: space-between; color: var(--muted); font-size: 11px; gap: 15px; flex-wrap: wrap; }
     .reveal { opacity: 0; transform: translateY(25px); transition: opacity .8s ease, transform .8s ease; }
     .reveal.show { opacity: 1; transform: translateY(0); }
@@ -122,6 +133,7 @@
       .skills { grid-template-columns: 1fr 1fr; }
       section.content { padding: 80px 7%; }
       .section-head { align-items: start; flex-direction: column; }
+      .float-card { right: 0; top: 2%; max-width: 160px; }
     }
     @media (max-width: 520px) {
       .skills, .projects { grid-template-columns: 1fr; }
@@ -148,7 +160,6 @@
   </nav>
 
   <main>
-    <!-- HERO -->
     <section class="hero" id="home">
       <div class="reveal">
         <div class="eyebrow">Portofolio pribadi · Terbuka untuk peluang</div>
@@ -168,14 +179,12 @@
       <div class="visual reveal">
         <div class="orbit"></div>
         <div class="portrait">
-          <!-- GANTI src DI BAWAH DENGAN FOTO ANDA (misal: foto.jpg) -->
           <img class="profile-photo" src="fotonajib.jpg" alt="Hikman Nizalun Najib">
         </div>
-        <div class="float-card">S1 <b>Hukum Ekonomi Syariah</b><br>Microsoft Office Certified Skill</div>
+        <div class="float-card">S1 <b>Hukum Ekonomi Syariah</b><br>Microsoft Office Skill</div>
       </div>
     </section>
 
-    <!-- MARQUEE -->
     <div class="marquee">
       <div>
         HUKUM EKONOMI SYARIAH <span>✦</span> MICROSOFT OFFICE <span>✦</span> ADMINISTRASI <span>✦</span> LEGAL SUPPORT <span>✦</span> KETELITIAN <span>✦</span> TANGGUNG JAWAB <span>✦</span>
@@ -183,7 +192,6 @@
       </div>
     </div>
 
-    <!-- ABOUT -->
     <section class="content" id="about">
       <div class="section-head reveal">
         <div>
@@ -217,7 +225,6 @@
       </div>
     </section>
 
-    <!-- SKILLS -->
     <section class="content" id="skills">
       <div class="section-head reveal">
         <div>
@@ -260,7 +267,6 @@
       </div>
     </section>
 
-    <!-- PROJECTS / EXPERIENCE -->
     <section class="content" id="projects">
       <div class="section-head reveal">
         <div>
@@ -293,7 +299,6 @@
       </div>
     </section>
 
-    <!-- EDUCATION -->
     <section class="content" id="education">
       <div class="section-head reveal">
         <div>
@@ -315,7 +320,6 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section class="content" id="contact">
       <div class="contact reveal">
         <div>
@@ -339,10 +343,8 @@
   </footer>
 
   <script>
-    // Tahun otomatis
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Typing effect
     const roles = [
       "Lulusan S1 Hukum Ekonomi Syariah",
       "Administrasi & Legal Support",
@@ -374,7 +376,6 @@
     }
     typeEffect();
 
-    // Reveal on scroll
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -385,7 +386,6 @@
     }, { threshold: 0.12 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // Mobile menu
     const menuBtn = document.getElementById('menuBtn');
     const navLinks = document.getElementById('navLinks');
     menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
